@@ -9,6 +9,7 @@ export type MascotKind =
   | 'puzzle'
   | 'leon'
   | 'box'
+  | 'mail'
 
 const faces: Record<MascotKind, { bubble: string }> = {
   robot: { bubble: 'Hi! I answer customers 24/7' },
@@ -19,6 +20,7 @@ const faces: Record<MascotKind, { bubble: string }> = {
   puzzle: { bubble: 'Pick your piece' },
   leon: { bubble: 'Hi, I’m Leon!' },
   box: { bubble: 'Your catalog, handled!' },
+  mail: { bubble: 'Send it — I reply fast!' },
 }
 
 function Eyes({ x = 100, y = 96 }: { x?: number; y?: number }) {
@@ -179,6 +181,24 @@ function Character({ kind }: { kind: MascotKind }) {
             <rect x="128" y="18" width="52" height="28" rx="9" fill="#0f172a" transform="rotate(10 154 32)" />
             <text x="154" y="37" textAnchor="middle" fontSize="13" fontWeight="900" fill="#fdba74" transform="rotate(10 154 32)">10 ASIN</text>
           </g>
+        </g>
+      )
+    case 'mail':
+      return (
+        <g>
+          <path d="M 22 150 Q 60 96 118 108" fill="none" stroke="#38bdf8" strokeWidth="5" strokeDasharray="2 12" strokeLinecap="round" className="mascot-sound" />
+          <rect x="30" y="58" width="140" height="100" rx="18" fill="#f0f9ff" />
+          <rect x="30" y="58" width="140" height="100" rx="18" fill="url(#mascot-shade)" />
+          <path d="M 34 66 L 100 118 L 166 66" fill="none" stroke="#0284c7" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+          <Eyes y={126} />
+          <Smile y={140} />
+          <Cheeks y={138} />
+          <g className="mascot-floaty">
+            <path d="M 138 22 L 186 40 L 150 66 L 144 48 Z" fill="#facc15" />
+            <path d="M 144 48 L 186 40 L 150 66" fill="none" stroke="#ca8a04" strokeWidth="4" strokeLinejoin="round" />
+          </g>
+          <circle cx="162" cy="62" r="17" fill="#e11d48" />
+          <text x="162" y="69" textAnchor="middle" fontSize="17" fontWeight="900" fill="#fff">1</text>
         </g>
       )
     case 'leon':
