@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: 'https://leonislam.com/amazon',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.95,
+    },
+    {
       url: 'https://leonislam.com/privacy',
       lastModified: new Date(),
       changeFrequency: 'yearly',
