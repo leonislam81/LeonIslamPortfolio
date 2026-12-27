@@ -1,6 +1,7 @@
 "use client"
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react"
+import { MobileMenu } from '@/components/mobile-menu'
 import { ArrowRight, CalendarDays, Check, ChevronLeft, CircleAlert, CircleCheck, Copy, Download, Gauge, LockKeyhole, Search, ShieldCheck, Target, Wrench, X, Zap } from "lucide-react"
 import { Turnstile } from "@/components/turnstile"
 import { BookingLink } from "@/components/booking-link"
@@ -498,7 +499,11 @@ export default function FreeAuditPage() {
   const seoTrend = result && earlierSiteAudit ? changeLabel(result.seo, earlierSiteAudit.seo) : null
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#04121f] text-slate-50">
+    <main className="relative min-h-screen overflow-hidden bg-[#04121f] pb-24 text-slate-50 xl:pb-0">
+      <div className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-5 pt-5 sm:px-8">
+        <a href="/" className="text-xl font-black tracking-tight">LEON<span className="text-amber-400">.</span>ISLAM</a>
+        <MobileMenu accent="#0284c7" accent2="#f59e0b" />
+      </div>
       <div className="pointer-events-none absolute inset-0 opacity-60" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(56,189,248,.3) 1.5px, transparent 0)", backgroundSize: "34px 34px" }} />
       <div data-audit-orb className="pointer-events-none absolute -left-40 -top-40 h-[480px] w-[480px] rounded-full bg-sky-600/30 blur-[130px]" />
       <div data-audit-orb className="pointer-events-none absolute -right-48 top-[520px] h-[520px] w-[520px] rounded-full bg-amber-500/20 blur-[140px]" />

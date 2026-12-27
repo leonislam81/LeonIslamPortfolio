@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { MobileMenu } from '@/components/mobile-menu'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -229,6 +230,7 @@ export function AmazonPage() {
         >
           Free 10-ASIN check
         </Link>
+      <MobileMenu accent="#ea580c" accent2="#f59e0b" />
       </header>
 
       {/* Hero */}
@@ -244,7 +246,7 @@ export function AmazonPage() {
             <span className="amazon-dot h-2 w-2 rounded-full bg-teal-300" />
             Amazon Seller Central support
           </span>
-          <h1 data-hero className="mt-7 max-w-4xl text-5xl font-extrabold leading-[1.02] tracking-[-.04em] sm:text-6xl lg:text-7xl">
+          <h1 data-hero className="mt-7 max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-[-.04em] sm:text-6xl lg:text-7xl">
             Your catalog, <span className="amazon-grad">clean.</span>
             <br />
             Your listings, <span className="amazon-grad">complete.</span>
@@ -532,7 +534,7 @@ export function AmazonPage() {
         </div>
       </section>
       <footer className="relative z-10 border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 pt-8 pb-28 text-sm xl:pb-8 text-slate-400 sm:flex-row sm:px-8">
           <p>
             <span className="font-black text-slate-100">
               LEON<span className="text-orange-400">.</span>ISLAM

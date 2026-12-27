@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { MobileMenu } from '@/components/mobile-menu'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -245,6 +246,7 @@ export function ServiceLanding(props: LandingProps) {
         >
           {props.freeOffer}
         </Link>
+      <MobileMenu />
       </header>
 
       <section className="relative z-10 mx-auto max-w-6xl px-5 pt-10 pb-16 sm:px-8 sm:pt-16">
@@ -257,7 +259,7 @@ export function ServiceLanding(props: LandingProps) {
           <span className="h-2 w-2 animate-pulse rounded-full bg-teal-400" />
           {props.kicker}
         </div>
-        <h1 className="mt-7 text-[42px] leading-[1.02] font-black tracking-tight sm:text-6xl">
+        <h1 className="mt-7 text-4xl leading-[1.02] font-black tracking-tight sm:text-6xl">
           <span data-hero className="block">{props.titleTop}</span>
           <span data-hero className="block">
             <span className="sl-grad bg-clip-text text-transparent" style={{ backgroundImage: `linear-gradient(90deg, ${theme.soft}, ${theme.a2}, ${theme.soft})` }}>
@@ -454,7 +456,7 @@ export function ServiceLanding(props: LandingProps) {
       </section>
 
       <footer className="relative z-10 border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 pt-8 pb-28 text-sm xl:pb-8 text-slate-400 sm:flex-row sm:px-8">
           <p>
             <span className="font-black text-slate-100">
               LEON<span className="text-teal-400">.</span>ISLAM

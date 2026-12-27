@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { MobileMenu } from '@/components/mobile-menu'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, CalendarDays, CheckCircle2, HelpCircle, Mail, Sparkles } from 'lucide-react'
@@ -80,6 +81,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <Link href="/contact" className="transition hover:text-teal-300">Contact</Link>
         </nav>
         <Link href="/free-audit" className="rounded-full bg-gradient-to-r from-indigo-600 to-teal-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5">Free check</Link>
+      <MobileMenu accent="#6366f1" accent2="#14b8a6" />
       </header>
       <main id="main-content" className="min-h-screen bg-[#0a0f2a] text-slate-50">
       <section className="relative overflow-hidden border-b border-white/10 bg-white/[0.03] py-20 sm:py-28">

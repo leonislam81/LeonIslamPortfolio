@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { MobileMenu } from '@/components/mobile-menu'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -277,7 +278,7 @@ export function HomePage() {
         <Link href="/" className="text-xl font-black tracking-tight">
           LEON<span className="text-teal-400">.</span>ISLAM
         </Link>
-        <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-300 lg:flex">
+        <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-300 xl:flex">
           <Link href="/amazon" className="font-bold text-teal-300 transition hover:text-teal-200">Amazon</Link>
           <Link href="/ai-support" className="transition hover:text-white">AI Support</Link>
           <Link href="/websites" className="transition hover:text-white">Websites</Link>
@@ -292,6 +293,7 @@ export function HomePage() {
         >
           Free check
         </Link>
+      <MobileMenu accent="#6366f1" accent2="#14b8a6" />
       </header>
 
       {/* Hero */}
@@ -595,7 +597,7 @@ export function HomePage() {
       </section>
 
       <footer className="relative z-10 border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 pt-8 pb-28 text-sm xl:pb-8 text-slate-400 sm:flex-row sm:px-8">
           <p>
             <span className="font-black text-slate-100">
               LEON<span className="text-teal-400">.</span>ISLAM

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode } from 'react'
+import { MobileMenu } from '@/components/mobile-menu'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ArrowRight, CalendarDays, Clock3, Mail, MessageSquare } from 'lucide-react'
@@ -113,6 +114,7 @@ export function ContactShell({ children }: { children: ReactNode }) {
         >
           Free check
         </Link>
+      <MobileMenu accent="#0284c7" accent2="#f59e0b" />
       </header>
 
       <section className="relative z-10 mx-auto max-w-6xl px-5 pt-8 pb-4 sm:px-8 sm:pt-12">
@@ -125,7 +127,7 @@ export function ContactShell({ children }: { children: ReactNode }) {
               <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
               CONTACT · FREE CHECK · QUOTE
             </div>
-            <h1 className="mt-7 text-[42px] leading-[1.02] font-black tracking-tight sm:text-6xl">
+            <h1 className="mt-7 text-4xl leading-[1.02] font-black tracking-tight sm:text-6xl">
               <span data-hero className="block">Tell me what you need.</span>
               <span data-hero className="block">
                 <span className="contact-grad bg-gradient-to-r from-sky-300 via-amber-300 to-sky-300 bg-clip-text text-transparent">
@@ -183,7 +185,7 @@ export function ContactShell({ children }: { children: ReactNode }) {
       </main>
 
       <footer className="relative z-10 border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 pt-8 pb-28 text-sm xl:pb-8 text-slate-400 sm:flex-row sm:px-8">
           <p>
             <span className="font-black text-slate-100">
               LEON<span className="text-sky-400">.</span>ISLAM
