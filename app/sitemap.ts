@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.95,
     },
+    ...['ai-support', 'websites', 'ecommerce', 'digital-marketing', 'data-entry'].map((slug) => ({
+      url: `https://leonislam.com/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
     {
       url: 'https://leonislam.com/privacy',
       lastModified: new Date(),

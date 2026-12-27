@@ -43,35 +43,35 @@ const services = [
     title: 'AI Support & Automation',
     text: 'AI chatbots for your site, workflow automation, AI content help, and tools setup with training.',
     free: 'Free AI opportunity check',
-    href: `/contact?service=${encodeURIComponent('AI Support & Automation')}`,
+    href: '/ai-support',
   },
   {
     icon: Globe,
     title: 'Modern Websites with AI',
     text: 'Fast, modern websites and landing pages with AI features built in — designed to convert, not just look good.',
     free: 'Free website audit',
-    href: '/free-audit',
+    href: '/websites',
   },
   {
     icon: ShoppingCart,
     title: 'E-commerce Stores',
     text: 'Full functional Shopify, WooCommerce, and Wix stores — from build and catalog to checkout that works.',
     free: 'Free store health check',
-    href: `/contact?service=${encodeURIComponent('E-commerce Store')}`,
+    href: '/ecommerce',
   },
   {
     icon: Megaphone,
     title: 'Digital Marketing',
     text: 'Paid ads on Meta and Google, SEO, social media, and email marketing — tracked and reported clearly.',
     free: 'Free marketing audit',
-    href: `/contact?service=${encodeURIComponent('Digital Marketing')}`,
+    href: '/digital-marketing',
   },
   {
     icon: Database,
     title: 'Data Entry & Admin',
     text: 'Spreadsheets, research, list building, CRM updates, and recurring admin support you can rely on.',
     free: 'Free sample task',
-    href: `/contact?service=${encodeURIComponent('Data Entry & Admin Support')}`,
+    href: '/data-entry',
   },
 ]
 
@@ -279,8 +279,10 @@ export function HomePage() {
         </Link>
         <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-300 lg:flex">
           <Link href="/amazon" className="font-bold text-teal-300 transition hover:text-teal-200">Amazon</Link>
-          <Link href="/services" className="transition hover:text-white">Services</Link>
-          <Link href="#services" className="transition hover:text-white">AI &amp; Websites</Link>
+          <Link href="/ai-support" className="transition hover:text-white">AI Support</Link>
+          <Link href="/websites" className="transition hover:text-white">Websites</Link>
+          <Link href="/ecommerce" className="transition hover:text-white">E-commerce</Link>
+          <Link href="/digital-marketing" className="transition hover:text-white">Marketing</Link>
           <Link href="/about" className="transition hover:text-white">About</Link>
           <Link href="/contact" className="transition hover:text-white">Contact</Link>
         </nav>

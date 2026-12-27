@@ -31,6 +31,19 @@ interface FormData {
 }
 
 const serviceOptions = [
+  "Free 10-ASIN Listing Health Check",
+  "Amazon Seller Central support",
+  "AI Support & Automation",
+  "Free AI opportunity check",
+  "Modern Website with AI",
+  "Free website audit",
+  "E-commerce Store",
+  "Free store health check",
+  "Digital Marketing",
+  "Free marketing audit",
+  "Data Entry & Admin Support",
+  "Free sample task",
+  "Free check",
   "Website management & updates",
   "E-commerce product listings",
   "Amazon product listing support",
