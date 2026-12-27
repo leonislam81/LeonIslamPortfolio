@@ -9,6 +9,7 @@ import { LanguageSwitcher } from '@/components/language-switcher'
 const links = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
+  { href: '/amazon', label: 'Amazon' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]

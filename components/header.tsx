@@ -172,6 +172,9 @@ export function Header() {
               <LanguageSwitcher />
 
               {/* CTA Button - Desktop */}
+              <Button asChild size="sm" variant="ghost" className="hidden rounded-full px-4 font-semibold text-portfolio-primary hover:bg-portfolio-primary/10 xl:flex">
+                <Link href="/amazon">Amazon</Link>
+              </Button>
               <Button asChild size="sm" className="hidden rounded-full bg-portfolio-primary px-4 shadow-md shadow-sky-500/20 hover:bg-portfolio-primary/90 xl:flex">
                 <Link href="/free-audit"><Zap className="mr-1 h-4 w-4" />Free audit</Link>
               </Button>
@@ -236,6 +239,9 @@ export function Header() {
           </div>
 
           <div className="mt-8 border-t border-slate-200 pt-8 dark:border-slate-800">
+            <Link href="/amazon" onClick={closeMobileMenu} className="mobile-nav-item mb-3 flex w-full items-center justify-center rounded-md bg-gradient-to-r from-indigo-600 to-teal-600 px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+              Amazon Seller Central support
+            </Link>
             <Link href="/free-audit" onClick={closeMobileMenu} className="mobile-nav-item mb-3 flex w-full items-center justify-center rounded-md border border-portfolio-primary/30 bg-portfolio-primary/10 px-4 py-2 text-sm font-semibold text-portfolio-primary hover:bg-portfolio-primary/15">
               <Zap className="mr-2 h-4 w-4" /> Free website audit
             </Link>
