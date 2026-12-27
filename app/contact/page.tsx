@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Contact } from '@/components/contact'
 
 export const metadata: Metadata = {
-  title: 'Contact & Request a Quote | Leon Islam',
+  title: 'Contact & Request a Quote',
   description:
     'Contact Leon Islam for Amazon Seller Central support, AI support, modern websites, e-commerce stores, digital marketing, or data entry — start with a free check.',
   alternates: { canonical: '/contact' },

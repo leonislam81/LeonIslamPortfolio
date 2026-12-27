@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ServiceLanding } from '@/components/service-landing'
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Support | Leon Islam",
+  title: "Digital Marketing Support",
   description: "Paid ads on Meta and Google, SEO, social media, and email marketing support \u2014 starting with a free marketing audit.",
   alternates: { canonical: '/digital-marketing' },
 }

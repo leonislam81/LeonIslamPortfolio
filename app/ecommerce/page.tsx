@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ServiceLanding } from '@/components/service-landing'
 
 export const metadata: Metadata = {
-  title: "E-commerce Stores | Leon Islam",
+  title: "E-commerce Stores",
   description: "Full functional Shopify, WooCommerce, and Wix stores \u2014 build, catalog, and checkout \u2014 starting with a free store health check.",
   alternates: { canonical: '/ecommerce' },
 }

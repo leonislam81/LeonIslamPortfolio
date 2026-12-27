@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     'Amazon Seller Central product data entry, listing creation, variation setup, catalog cleanup, and flat-file support. Start with a free 10-ASIN listing health check. Starter packages from $79.',
   alternates: { canonical: '/amazon' },
   openGraph: {
-    title: 'Amazon Seller Central Product Entry & Catalog Management | Leon Islam',
+    title: 'Amazon Seller Central Product Entry & Catalog Management',
     description:
       'Accurate product data entry, clean variations, and organized catalog updates for Amazon sellers. Free 10-ASIN listing health check, starter packages from $79.',
     url: `${siteUrl}/amazon`,

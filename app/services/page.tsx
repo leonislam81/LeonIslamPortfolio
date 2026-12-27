@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ServiceLanding } from '@/components/service-landing'
 
 export const metadata: Metadata = {
-  title: 'Services | Leon Islam',
+  title: 'Services',
   description:
     'Amazon Seller Central, AI support & automation, modern websites with AI, e-commerce stores, digital marketing, and data entry — every service starts with a free check.',
   alternates: { canonical: '/services' },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ServiceLanding } from '@/components/service-landing'
 
 export const metadata: Metadata = {
-  title: "Data Entry & Virtual Admin | Leon Islam",
+  title: "Data Entry & Virtual Admin",
   description: "Accurate data entry, spreadsheets, research, list building, and virtual admin support \u2014 starting with a free sample task.",
   alternates: { canonical: '/data-entry' },
 }
