@@ -18,6 +18,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { BookingLink } from '@/components/booking-link'
+import { PageMascot } from '@/components/page-mascot'
 
 const services = [
   { icon: Package, title: 'Listing creation & updates', text: 'New listings and updates, directly in Seller Central.' },
@@ -199,18 +200,21 @@ export function AmazonPage() {
         @keyframes amazon-marquee { to { transform: translateX(-50%); } }
         @keyframes amazon-shine { to { background-position: 200% center; } }
         @keyframes amazon-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(45,212,191,.45);} 50% { box-shadow: 0 0 0 10px rgba(45,212,191,0);} }
-        .amazon-grad { background: linear-gradient(90deg,#818cf8,#2dd4bf,#f472b6,#818cf8); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: amazon-shine 4s linear infinite; }
+        .amazon-grad { background: linear-gradient(90deg,#fb923c,#facc15,#f472b6,#fb923c); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: amazon-shine 4s linear infinite; }
         .amazon-marquee-track { animation: amazon-marquee 20s linear infinite; }
         .amazon-dot { animation: amazon-pulse 1.8s infinite; }
       `}</style>
 
       {/* Parallax orbs */}
-      <div data-orb className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-indigo-600/50 blur-[90px]" />
-      <div data-orb className="pointer-events-none absolute -right-24 top-[560px] h-72 w-72 rounded-full bg-teal-500/40 blur-[90px]" />
+      <div data-orb className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-orange-600/40 blur-[90px]" />
+      <div data-orb className="pointer-events-none absolute -right-24 top-[560px] h-72 w-72 rounded-full bg-amber-500/35 blur-[90px]" />
       <div data-orb className="pointer-events-none absolute -left-20 bottom-40 h-64 w-64 rounded-full bg-pink-600/25 blur-[90px]" />
 
       {/* Hero */}
       <section className="relative">
+        <div data-hero className="pointer-events-none absolute top-16 right-4 hidden w-[280px] xl:block">
+          <PageMascot kind="box" />
+        </div>
         <div className="container mx-auto px-4 pb-20 pt-16 sm:pt-24">
           <span
             data-hero

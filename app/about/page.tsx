@@ -12,6 +12,7 @@ export default function Page() {
   return (
     <main id="main-content">
       <ServiceLanding
+        theme={'about'}
         kicker={'ABOUT LEON ISLAM'}
         titleTop={'Hi, I am Leon.'}
         titleAccent={'Your online partner.'}

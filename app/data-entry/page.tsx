@@ -11,6 +11,7 @@ export default function Page() {
   return (
     <main id="main-content">
       <ServiceLanding
+        theme={'data'}
         kicker={"DATA ENTRY & VIRTUAL ADMIN"}
         titleTop={"Accurate data work,"}
         titleAccent={"done and double-checked."}

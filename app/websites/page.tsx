@@ -11,6 +11,7 @@ export default function Page() {
   return (
     <main id="main-content">
       <ServiceLanding
+        theme={'websites'}
         kicker={"MODERN WEBSITES WITH AI"}
         titleTop={"A website that looks modern"}
         titleAccent={"and works smart."}

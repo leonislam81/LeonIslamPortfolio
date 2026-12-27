@@ -27,6 +27,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { BookingLink } from '@/components/booking-link'
+import { PageMascot, type MascotKind } from '@/components/page-mascot'
 
 const icons = {
   bot: Bot,
@@ -64,6 +65,19 @@ export interface LandingProps {
   features: { icon: LandingIcon; title: string; text: string }[]
   deliverables: string[]
   faqs: { q: string; a: string }[]
+  theme?: LandingTheme
+}
+
+export type LandingTheme = 'ai' | 'websites' | 'ecommerce' | 'marketing' | 'data' | 'services' | 'about'
+
+const themes: Record<LandingTheme, { bg: string; a1: string; a2: string; soft: string; mascot: MascotKind; pattern: string }> = {
+  ai: { bg: '#120826', a1: '#7c3aed', a2: '#06b6d4', soft: '#c4b5fd', mascot: 'robot', pattern: 'radial-gradient(circle at 1px 1px, rgba(167,139,250,.35) 1.5px, transparent 0)' },
+  websites: { bg: '#04182e', a1: '#0284c7', a2: '#38bdf8', soft: '#7dd3fc', mascot: 'browser', pattern: 'linear-gradient(rgba(56,189,248,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,.14) 1px, transparent 1px)' },
+  ecommerce: { bg: '#1c0a1e', a1: '#db2777', a2: '#10b981', soft: '#f9a8d4', mascot: 'bag', pattern: 'radial-gradient(circle at 1px 1px, rgba(244,114,182,.32) 1.5px, transparent 0)' },
+  marketing: { bg: '#200a12', a1: '#e11d48', a2: '#f59e0b', soft: '#fda4af', mascot: 'megaphone', pattern: 'radial-gradient(circle at 1px 1px, rgba(251,191,36,.35) 1.5px, transparent 0)' },
+  data: { bg: '#04180f', a1: '#059669', a2: '#84cc16', soft: '#6ee7b7', mascot: 'sheet', pattern: 'linear-gradient(rgba(52,211,153,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(52,211,153,.16) 1px, transparent 1px)' },
+  services: { bg: '#0a0f2a', a1: '#6366f1', a2: '#ec4899', soft: '#a5b4fc', mascot: 'puzzle', pattern: 'radial-gradient(circle at 1px 1px, rgba(165,180,252,.3) 1.5px, transparent 0)' },
+  about: { bg: '#140f2e', a1: '#4f46e5', a2: '#f59e0b', soft: '#c7d2fe', mascot: 'leon', pattern: 'radial-gradient(circle at 1px 1px, rgba(199,210,254,.28) 1.5px, transparent 0)' },
 }
 
 const nav = [
@@ -80,6 +94,8 @@ export function ServiceLanding(props: LandingProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const tiltRef = useRef<HTMLDivElement>(null)
   const contactHref = `/contact?service=${encodeURIComponent(props.serviceName)}`
+  const theme = themes[props.theme ?? 'services']
+  const grad = { backgroundImage: `linear-gradient(90deg, ${theme.a1}, ${theme.a2})` }
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -188,7 +204,8 @@ export function ServiceLanding(props: LandingProps) {
   }, [])
 
   return (
-    <div ref={rootRef} className="relative overflow-hidden bg-[#070b1a] text-slate-50">
+    <div ref={rootRef} className="relative overflow-hidden text-slate-50" style={{ backgroundColor: theme.bg }}>
+      <div className="pointer-events-none absolute inset-0 opacity-60" style={{ backgroundImage: theme.pattern, backgroundSize: '34px 34px' }} />
       <style>{`
         @keyframes sl-marquee { to { transform: translateX(-50%); } }
         @keyframes sl-spin { to { transform: rotate(360deg); } }
@@ -199,9 +216,9 @@ export function ServiceLanding(props: LandingProps) {
         @media (prefers-reduced-motion: reduce) { .sl-anim { animation: none !important; } }
       `}</style>
 
-      <div data-orb className="pointer-events-none absolute -top-40 -left-40 h-[480px] w-[480px] rounded-full bg-indigo-600/30 blur-[130px]" />
-      <div data-orb className="pointer-events-none absolute top-[620px] -right-48 h-[520px] w-[520px] rounded-full bg-teal-500/25 blur-[140px]" />
-      <div data-orb className="pointer-events-none absolute top-[1700px] -left-48 h-[460px] w-[460px] rounded-full bg-violet-600/25 blur-[140px]" />
+      <div data-orb className="pointer-events-none absolute -top-40 -left-40 h-[480px] w-[480px] rounded-full blur-[130px]" style={{ backgroundColor: theme.a1, opacity: 0.32 }} />
+      <div data-orb className="pointer-events-none absolute top-[620px] -right-48 h-[520px] w-[520px] rounded-full blur-[140px]" style={{ backgroundColor: theme.a2, opacity: 0.26 }} />
+      <div data-orb className="pointer-events-none absolute top-[1700px] -left-48 h-[460px] w-[460px] rounded-full blur-[140px]" style={{ backgroundColor: theme.a1, opacity: 0.26 }} />
       <div className="sl-anim pointer-events-none absolute -top-28 right-[-90px] h-[340px] w-[340px] rounded-full border border-indigo-400/25" style={{ animation: 'sl-spin 30s linear infinite' }} />
       {[[8, 120], [86, 180], [92, 520], [12, 900], [88, 1100], [16, 1600], [84, 1900]].map(([left, top], i) => (
         <span
@@ -224,13 +241,15 @@ export function ServiceLanding(props: LandingProps) {
         </nav>
         <Link
           href={contactHref}
-          className="rounded-full bg-gradient-to-r from-indigo-600 to-teal-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 transition hover:-translate-y-0.5"
+          className="rounded-full  px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 transition hover:-translate-y-0.5" style={grad}
         >
           {props.freeOffer}
         </Link>
       </header>
 
       <section className="relative z-10 mx-auto max-w-6xl px-5 pt-10 pb-16 sm:px-8 sm:pt-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
+        <div>
         <div
           data-hero
           className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-white/5 px-4 py-1.5 text-xs font-bold tracking-[0.2em] text-indigo-200 backdrop-blur"
@@ -241,7 +260,7 @@ export function ServiceLanding(props: LandingProps) {
         <h1 className="mt-7 text-[42px] leading-[1.02] font-black tracking-tight sm:text-6xl">
           <span data-hero className="block">{props.titleTop}</span>
           <span data-hero className="block">
-            <span className="sl-grad bg-gradient-to-r from-indigo-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">
+            <span className="sl-grad bg-clip-text text-transparent" style={{ backgroundImage: `linear-gradient(90deg, ${theme.soft}, ${theme.a2}, ${theme.soft})` }}>
               {props.titleAccent}
             </span>
           </span>
@@ -250,7 +269,7 @@ export function ServiceLanding(props: LandingProps) {
         <div data-hero className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
             href={contactHref}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-teal-500 px-8 py-4 text-base font-bold text-white shadow-2xl shadow-indigo-600/40 transition hover:-translate-y-1 hover:scale-[1.03]"
+            className="inline-flex items-center justify-center gap-2 rounded-full  px-8 py-4 text-base font-bold text-white shadow-2xl shadow-indigo-600/40 transition hover:-translate-y-1 hover:scale-[1.03]" style={grad}
           >
             {props.freeOffer} <ArrowRight className="h-5 w-5" />
           </Link>
@@ -261,6 +280,12 @@ export function ServiceLanding(props: LandingProps) {
           >
             <CalendarDays className="h-5 w-5" /> Book a free call
           </BookingLink>
+        </div>
+        </div>
+        <div data-hero className="relative">
+          <div className="absolute inset-8 rounded-full blur-[70px]" style={{ backgroundColor: theme.a1, opacity: 0.35 }} />
+          <PageMascot kind={theme.mascot} />
+        </div>
         </div>
 
         <div data-hero className="relative mt-14 [perspective:1200px]">
@@ -288,7 +313,7 @@ export function ServiceLanding(props: LandingProps) {
                       </p>
                     </div>
                     <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/10">
-                      <div data-bar={item.value} className="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 to-teal-400" />
+                      <div data-bar={item.value} className="h-full w-0 rounded-full" style={grad} />
                     </div>
                   </div>
                 ))}
@@ -305,7 +330,7 @@ export function ServiceLanding(props: LandingProps) {
         </div>
       </section>
 
-      <div className="relative z-10 -rotate-1 scale-[1.02] overflow-hidden bg-gradient-to-r from-indigo-700 via-indigo-600 to-teal-600 py-3.5 shadow-2xl shadow-indigo-900/50">
+      <div className="relative z-10 -rotate-1 scale-[1.02] overflow-hidden py-3.5 shadow-2xl" style={grad}>
         <div className="sl-anim inline-block whitespace-nowrap text-sm font-black tracking-widest text-white" style={{ animation: 'sl-marquee 22s linear infinite' }}>
           {Array.from({ length: 2 }).map((_, i) => (
             <span key={i}>AMAZON ✦ AI SUPPORT ✦ MODERN WEBSITES ✦ E-COMMERCE ✦ PAID ADS ✦ SEO ✦ DATA ENTRY ✦&nbsp;</span>
@@ -339,7 +364,7 @@ export function ServiceLanding(props: LandingProps) {
 
       <section className="relative z-10 mx-auto max-w-6xl px-5 pb-20 sm:px-8">
         <div data-reveal-group className="grid gap-5 lg:grid-cols-2">
-          <div data-reveal className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-indigo-600 via-indigo-700 to-teal-700 p-8 shadow-2xl shadow-indigo-900/60 sm:p-10">
+          <div data-reveal className="relative overflow-hidden rounded-[28px] p-8 shadow-2xl sm:p-10" style={{ backgroundImage: `linear-gradient(135deg, ${theme.a1}, ${theme.a2})` }}>
             <Sparkles className="absolute -top-4 -right-4 h-28 w-28 text-white/10" />
             <p className="text-xs font-bold tracking-[0.25em] text-teal-200">START FREE</p>
             <h3 className="mt-3 text-3xl font-black tracking-tight">{props.freeOffer}</h3>
@@ -405,7 +430,7 @@ export function ServiceLanding(props: LandingProps) {
         <div data-reveal-solo>
           <h2 className="text-4xl font-black tracking-tight sm:text-6xl">
             Ready to{' '}
-            <span className="sl-grad bg-gradient-to-r from-indigo-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">start free?</span>
+            <span className="sl-grad bg-clip-text text-transparent" style={{ backgroundImage: `linear-gradient(90deg, ${theme.soft}, ${theme.a2}, ${theme.soft})` }}>start free?</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-slate-300">
             {props.freeOffer} — see exactly what needs fixing before you pay a cent.
@@ -413,7 +438,7 @@ export function ServiceLanding(props: LandingProps) {
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href={contactHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-teal-500 px-8 py-4 text-base font-bold text-white shadow-2xl shadow-indigo-600/40 transition hover:-translate-y-1 hover:scale-[1.03]"
+              className="inline-flex items-center justify-center gap-2 rounded-full  px-8 py-4 text-base font-bold text-white shadow-2xl shadow-indigo-600/40 transition hover:-translate-y-1 hover:scale-[1.03]" style={grad}
             >
               {props.freeOffer} <ArrowRight className="h-5 w-5" />
             </Link>

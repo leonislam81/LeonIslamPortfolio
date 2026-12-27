@@ -11,6 +11,7 @@ export default function Page() {
   return (
     <main id="main-content">
       <ServiceLanding
+        theme={'marketing'}
         kicker={"DIGITAL MARKETING"}
         titleTop={"Marketing that brings"}
         titleAccent={"customers, not noise."}

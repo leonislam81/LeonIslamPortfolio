@@ -11,6 +11,7 @@ export default function Page() {
   return (
     <main id="main-content">
       <ServiceLanding
+        theme={'ecommerce'}
         kicker={"E-COMMERCE STORES"}
         titleTop={"A store that is built"}
         titleAccent={"to actually sell."}
