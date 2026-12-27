@@ -376,7 +376,7 @@ export function ServiceLanding(props: LandingProps) {
             </p>
             <Link
               href={contactHref}
-              className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-bold text-indigo-700 transition hover:-translate-y-0.5 hover:scale-[1.03]"
+              className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold whitespace-nowrap text-indigo-700 transition hover:-translate-y-0.5 hover:scale-[1.03]"
             >
               Claim it free <ArrowRight className="h-5 w-5" />
             </Link>

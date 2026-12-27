@@ -510,13 +510,13 @@ export function HomePage() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={`/contact?service=${encodeURIComponent('Free 10-ASIN Listing Health Check')}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-bold text-indigo-700 transition hover:-translate-y-0.5 hover:scale-[1.03]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold whitespace-nowrap text-indigo-700 transition hover:-translate-y-0.5 hover:scale-[1.03]"
               >
                 Claim the free check <ArrowRight className="h-5 w-5" />
               </Link>
               <Link
                 href="/amazon"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-sm font-bold whitespace-nowrap text-white transition hover:-translate-y-0.5 hover:bg-white/10"
               >
                 See Amazon packages
               </Link>
