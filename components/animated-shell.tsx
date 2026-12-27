@@ -186,7 +186,7 @@ export function AnimatedShell(props: AnimatedShellProps) {
 
       <main id="main-content" className="relative z-10 [perspective:1600px]">
         <div ref={tiltRef} className="will-change-transform">
-          {children}
+          {props.children}
         </div>
       </main>
 
