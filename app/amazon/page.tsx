@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
 import { AmazonPage } from '@/components/amazon-page'
-import { PageFooter } from '@/components/page-footer'
-import { SiteHeader } from '@/components/site-header'
 
 const siteUrl = 'https://leonislam.com'
 
@@ -65,12 +63,10 @@ const structuredData = {
 export default function AmazonRoutePage() {
   return (
     <>
-      <SiteHeader />
       <main id="main-content">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <AmazonPage />
       </main>
-      <PageFooter />
     </>
   )
 }

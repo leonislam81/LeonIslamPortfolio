@@ -210,12 +210,33 @@ export function AmazonPage() {
       <div data-orb className="pointer-events-none absolute -right-24 top-[560px] h-72 w-72 rounded-full bg-amber-500/35 blur-[90px]" />
       <div data-orb className="pointer-events-none absolute -left-20 bottom-40 h-64 w-64 rounded-full bg-pink-600/25 blur-[90px]" />
 
+      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        <Link href="/" className="text-xl font-black tracking-tight text-white">
+          LEON<span className="text-orange-400">.</span>ISLAM
+        </Link>
+        <nav className="hidden items-center gap-6 text-sm font-semibold text-slate-300 xl:flex">
+          <Link href="/amazon" className="font-bold text-orange-300 transition hover:text-orange-200">Amazon</Link>
+          <Link href="/ai-support" className="transition hover:text-orange-300">AI Support</Link>
+          <Link href="/websites" className="transition hover:text-orange-300">Websites</Link>
+          <Link href="/ecommerce" className="transition hover:text-orange-300">E-commerce</Link>
+          <Link href="/digital-marketing" className="transition hover:text-orange-300">Marketing</Link>
+          <Link href="/data-entry" className="transition hover:text-orange-300">Data Entry</Link>
+          <Link href="/about" className="transition hover:text-orange-300">About</Link>
+        </nav>
+        <Link
+          href={`/contact?service=${encodeURIComponent('Free 10-ASIN Listing Health Check')}`}
+          className="rounded-full bg-gradient-to-r from-orange-600 to-amber-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5"
+        >
+          Free 10-ASIN check
+        </Link>
+      </header>
+
       {/* Hero */}
       <section className="relative">
         <div data-hero className="pointer-events-none absolute top-16 right-4 hidden w-[280px] xl:block">
           <PageMascot kind="box" />
         </div>
-        <div className="container mx-auto px-4 pb-20 pt-16 sm:pt-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-20 pt-16 sm:pt-24">
           <span
             data-hero
             className="inline-flex items-center gap-2 rounded-full border border-indigo-400/40 bg-indigo-500/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[.14em] text-indigo-200"
@@ -328,7 +349,7 @@ export function AmazonPage() {
 
       {/* Services */}
       <section className="relative">
-        <div className="container mx-auto px-4 py-20 sm:py-24" data-reveal-group>
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-24" data-reveal-group>
           <h2 data-reveal className="max-w-3xl text-3xl font-extrabold tracking-[-.03em] sm:text-5xl">
             Everything your catalog needs. <span className="amazon-grad">Nothing it doesn&apos;t.</span>
           </h2>
@@ -352,7 +373,7 @@ export function AmazonPage() {
 
       {/* Free health check */}
       <section className="relative">
-        <div className="container mx-auto px-4 pb-4">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-4">
           <div
             data-reveal-solo
             className="relative overflow-hidden rounded-[2rem] border border-teal-300/40 bg-gradient-to-br from-indigo-600/40 via-indigo-500/20 to-teal-500/30 p-8 sm:p-12"
@@ -379,7 +400,7 @@ export function AmazonPage() {
 
       {/* Pricing */}
       <section id="pricing" className="relative scroll-mt-24">
-        <div className="container mx-auto px-4 py-20 sm:py-24" data-reveal-group>
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-24" data-reveal-group>
           <h2 data-reveal className="text-3xl font-extrabold tracking-[-.03em] sm:text-5xl">
             Simple starter pricing. <span className="amazon-grad">No quote games.</span>
           </h2>
@@ -431,7 +452,7 @@ export function AmazonPage() {
 
       {/* How it works */}
       <section className="relative">
-        <div className="container mx-auto px-4 pb-20 sm:pb-24" data-reveal-group>
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-20 sm:pb-24" data-reveal-group>
           <h2 data-reveal className="text-3xl font-extrabold tracking-[-.03em] sm:text-4xl">
             How it works
           </h2>
@@ -456,7 +477,7 @@ export function AmazonPage() {
 
       {/* FAQ */}
       <section className="relative border-t border-indigo-300/15">
-        <div className="container mx-auto max-w-4xl px-4 py-20 sm:py-24" data-reveal-group>
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 py-20 sm:py-24" data-reveal-group>
           <span
             data-reveal
             className="inline-flex items-center gap-2 rounded-full border border-indigo-400/40 bg-indigo-500/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[.14em] text-indigo-200"
@@ -486,7 +507,7 @@ export function AmazonPage() {
 
       {/* Final CTA */}
       <section className="relative">
-        <div className="container mx-auto px-4 pb-24 pt-4 text-center" data-reveal-group>
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-24 pt-4 text-center" data-reveal-group>
           <h2 data-reveal className="mx-auto max-w-3xl text-4xl font-extrabold tracking-[-.035em] sm:text-5xl">
             Ready to clean up <span className="amazon-grad">your catalog?</span>
           </h2>
@@ -510,6 +531,25 @@ export function AmazonPage() {
           </div>
         </div>
       </section>
+      <footer className="relative z-10 border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:px-8">
+          <p>
+            <span className="font-black text-slate-100">
+              LEON<span className="text-orange-400">.</span>ISLAM
+            </span>{' '}
+            — Amazon, AI, websites, e-commerce &amp; marketing support.
+          </p>
+          <div className="flex flex-wrap justify-center gap-5 font-semibold">
+            <Link href="/ai-support" className="transition hover:text-orange-300">AI Support</Link>
+            <Link href="/websites" className="transition hover:text-orange-300">Websites</Link>
+            <Link href="/ecommerce" className="transition hover:text-orange-300">E-commerce</Link>
+            <Link href="/digital-marketing" className="transition hover:text-orange-300">Marketing</Link>
+            <Link href="/data-entry" className="transition hover:text-orange-300">Data Entry</Link>
+            <Link href="/about" className="transition hover:text-orange-300">About</Link>
+            <Link href="/contact" className="transition hover:text-orange-300">Contact</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
