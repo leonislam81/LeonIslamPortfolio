@@ -105,21 +105,6 @@ export function MobileMenu({ accent = '#6366f1', accent2 = '#14b8a6' }: { accent
         </nav>
       </div>
 
-      <div className="fixed right-3 bottom-3 left-3 z-50 flex gap-2 xl:hidden">
-        <Link
-          href="/free-audit"
-          className="flex-1 rounded-2xl px-4 py-3.5 text-center font-black text-white shadow-2xl shadow-black/50 transition active:scale-[0.98]"
-          style={{ backgroundImage: `linear-gradient(90deg, ${accent}, ${accent2})` }}
-        >
-          ⚡ Free check
-        </Link>
-        <Link
-          href="/contact"
-          className="flex-1 rounded-2xl border border-white/20 bg-[#0a0f2a]/90 px-4 py-3.5 text-center font-black text-white shadow-2xl shadow-black/50 backdrop-blur transition active:scale-[0.98]"
-        >
-          📧 Contact
-        </Link>
-      </div>
     </>
   )
 }
