@@ -10,6 +10,9 @@ export type MascotKind =
   | 'leon'
   | 'box'
   | 'mail'
+  | 'calendar'
+  | 'rocket'
+  | 'shield'
 
 const faces: Record<MascotKind, { bubble: string }> = {
   robot: { bubble: 'Hi! I answer customers 24/7' },
@@ -21,6 +24,9 @@ const faces: Record<MascotKind, { bubble: string }> = {
   leon: { bubble: 'Hi, I’m Leon!' },
   box: { bubble: 'Your catalog, handled!' },
   mail: { bubble: 'Send it — I reply fast!' },
+  calendar: { bubble: 'Pick a time that suits you' },
+  rocket: { bubble: 'Let’s launch your project!' },
+  shield: { bubble: 'Your data stays safe' },
 }
 
 function Eyes({ x = 100, y = 96 }: { x?: number; y?: number }) {
@@ -199,6 +205,60 @@ function Character({ kind }: { kind: MascotKind }) {
           </g>
           <circle cx="162" cy="62" r="17" fill="#e11d48" />
           <text x="162" y="69" textAnchor="middle" fontSize="17" fontWeight="900" fill="#fff">1</text>
+        </g>
+      )
+    case 'calendar':
+      return (
+        <g>
+          <rect x="56" y="18" width="12" height="30" rx="6" fill="#475569" />
+          <rect x="132" y="18" width="12" height="30" rx="6" fill="#475569" />
+          <rect x="34" y="34" width="132" height="140" rx="20" fill="#f8fafc" />
+          <rect x="34" y="34" width="132" height="140" rx="20" fill="url(#mascot-shade)" />
+          <path d="M 34 54 a20 20 0 0 1 20 -20 h92 a20 20 0 0 1 20 20 v22 H 34 Z" fill="#6366f1" />
+          <Eyes y={112} />
+          <Smile y={128} />
+          <Cheeks y={126} />
+          {[58, 82, 106, 130].map((x) => (
+            <circle key={x} cx={x} cy="152" r="6" fill="#c7d2fe" />
+          ))}
+          <g className="mascot-stamp">
+            <circle cx="146" cy="146" r="22" fill="#22c55e" />
+            <path d="M 135 146 l8 8 l15 -16" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        </g>
+      )
+    case 'rocket':
+      return (
+        <g>
+          <path d="M 100 14 q44 34 44 92 l-16 34 H 72 L 56 106 q0 -58 44 -92 Z" fill="#f8fafc" />
+          <path d="M 100 14 q44 34 44 92 l-16 34 H 72 L 56 106 q0 -58 44 -92 Z" fill="url(#mascot-shade)" />
+          <path d="M 100 14 q20 15 32 40 H 68 q12 -25 32 -40 Z" fill="#e11d48" />
+          <circle cx="100" cy="84" r="24" fill="#bae6fd" />
+          <circle cx="100" cy="84" r="24" fill="none" stroke="#0369a1" strokeWidth="6" />
+          <Eyes y={80} />
+          <Smile y={94} />
+          <path d="M 60 104 q-30 16 -34 48 l34 -12 Z" fill="#e11d48" />
+          <path d="M 140 104 q30 16 34 48 l-34 -12 Z" fill="#e11d48" />
+          <g className="mascot-pulse">
+            <path d="M 82 142 q18 34 36 0 q-4 30 -18 44 q-14 -14 -18 -44 Z" fill="#f59e0b" />
+            <path d="M 90 144 q10 20 20 0 q-3 16 -10 24 q-7 -8 -10 -24 Z" fill="#fde68a" />
+          </g>
+        </g>
+      )
+    case 'shield':
+      return (
+        <g>
+          <path d="M 100 16 l58 20 v52 q0 58 -58 88 q-58 -30 -58 -88 V 36 Z" fill="#dbeafe" />
+          <path d="M 100 16 l58 20 v52 q0 58 -58 88 q-58 -30 -58 -88 V 36 Z" fill="url(#mascot-shade)" />
+          <path d="M 100 30 l44 15 v43 q0 44 -44 68 q-44 -24 -44 -68 V 45 Z" fill="#2563eb" opacity="0.16" />
+          <Eyes y={92} />
+          <Smile y={108} />
+          <Cheeks y={106} />
+          <g className="mascot-stamp">
+            <circle cx="140" cy="140" r="21" fill="#059669" />
+            <rect x="131" y="138" width="18" height="14" rx="3" fill="#fff" />
+            <path d="M 134 138 v-5 a6 6 0 0 1 12 0 v5" fill="none" stroke="#fff" strokeWidth="4" />
+          </g>
         </g>
       )
     case 'leon':
